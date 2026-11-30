@@ -129,3 +129,20 @@ Content-Type: application/json
 
 {"eventId":"evt_live_2026_001","eventType":"payment.settled","transactionId":"TXN-9812470123","orderId":"ORD-2026-9812","status":"SETTLED","grossAmount":150000.00,"timestamp":"2026-11-14T12:00:00+00:00"}
 ###
+
+
+###
+### 4. Dead-Letter Queue (DLQ) Management
+###
+
+# 4.1 List all failed webhooks in the DLQ
+GET {{api}}/webhooks/dlq
+Accept: application/json
+
+###
+
+# 4.2 Retry a specific failed webhook from the DLQ
+POST {{api}}/webhooks/dlq/evt_live_2026_001/retry
+Accept: application/json
+
+###

@@ -6,7 +6,9 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Http.Resilience;
 using Microsoft.Extensions.Options;
+using Microsoft.EntityFrameworkCore;
 using PaymentGateway.Api.Configuration;
+using PaymentGateway.Api.Data;
 using PaymentGateway.Api.Endpoints;
 using PaymentGateway.Api.Filters;
 using PaymentGateway.Api.Health;
@@ -70,7 +72,10 @@ else
 }
 
 // Register Domain & Application Services
+builder.Services.AddDbContext<GatewayDbContext>(options =>
+    options.UseSqlite(gatewaySettings.SqliteConnectionString));
 builder.Services.AddScoped<IPaymentService, PaymentService>();
+builder.Services.AddScoped<IWebhookAuditService, WebhookAuditService>();
 
 // Register Resilient Downstream Notification Client with Polly Pipeline
 builder.Services.AddHttpClient<IDownstreamNotificationService, DownstreamNotificationService>()
@@ -166,6 +171,12 @@ builder.Services.AddRateLimiter(options =>
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<GatewayDbContext>();
+    await db.Database.EnsureCreatedAsync();
+}
 
 // Correlation ID must wrap everything so exception handling and downstream logs inherit it
 app.UseMiddleware<CorrelationIdMiddleware>();

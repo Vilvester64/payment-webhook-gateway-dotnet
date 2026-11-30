@@ -36,6 +36,9 @@ public class GatewaySettings
     [Url(ErrorMessage = "DownstreamOrderServiceUrl must be a valid URL.")]
     public string DownstreamOrderServiceUrl { get; set; } = "https://httpbin.org/post";
 
+    [Required(ErrorMessage = "SqliteConnectionString is required.")]
+    public string SqliteConnectionString { get; set; } = "Data Source=gateway_audit.db";
+
     public bool UseRedis { get; set; } = false;
 
     public string RedisConnectionString { get; set; } = "localhost:6379";
