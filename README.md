@@ -1,6 +1,6 @@
 # Payment & Webhook Gateway Service
 
-![DevSecOps CI](https://github.com/Vilvester64/<NAMA_REPO>/actions/workflows/devsecops.yml/badge.svg)
+![DevSecOps CI](https://github.com/Vilvester64/Payment & Webhook Gateway Service/actions/workflows/devsecops.yml/badge.svg)
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![C#](https://img.shields.io/badge/C%23-13.0-239120?logo=csharp&logoColor=white)](https://learn.microsoft.com/en-us/dotnet/csharp/)
 [![EF Core](https://img.shields.io/badge/EF%20Core-10.0-512BD4?logo=dotnet&logoColor=white)](https://learn.microsoft.com/en-us/ef/core/)
