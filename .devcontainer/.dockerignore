@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/out/
+.git/
+.github/
+.devcontainer/
+.vs/
+*.user
+*.env
